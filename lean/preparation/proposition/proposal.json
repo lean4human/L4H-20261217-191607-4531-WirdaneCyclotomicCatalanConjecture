@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $S_n(312)$ be the permutations $\\pi$ of $\\{1,\\ldots,n\\}$ with no indices $a<b<c$ satisfying $\\pi_b<\\pi_c<\\pi_a$.",
+      "id": "perm",
+      "lean_fragment": "def wirdaneAvoids312 {n : ℕ} (π : Equiv.Perm (Fin n)) : Prop :=\n  ∀ i j k : Fin n, i < j → j < k → ¬ (π j < π k ∧ π k < π i)\n\ninstance {n : ℕ} (π : Equiv.Perm (Fin n)) : Decidable (wirdaneAvoids312 π) := by\n  unfold wirdaneAvoids312\n  infer_instance",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $1\\le r\\le\\mu$, define\n\n$$\n\\operatorname{inv}_r(\\pi)=\\left|\\{(a,b):1\\le a<b\\le n,\\ \\pi_a>\\pi_b,\\ \\pi_a\\equiv r\\pmod{\\mu}\\}\\right|.\n$$\n\nThe index $r=\\mu$ represents residue zero.",
+      "id": "residue",
+      "lean_fragment": "private def wirdaneInversionPairs {n : ℕ} (π : Equiv.Perm (Fin n)) : Finset (Fin n × Fin n) :=\n  Finset.univ.filter fun ij => ij.1 < ij.2 ∧ π ij.2 < π ij.1\n\n/-- The larger value is given its one-based label. Residue zero represents index μ. -/\nprivate def wirdaneInversionResidue {n : ℕ} (π : Equiv.Perm (Fin n)) (μ : ℕ)\n    (ij : Fin n × Fin n) : ℕ :=\n  ((π ij.1).val + 1) % μ\n\nprivate noncomputable def wirdaneSpecializedWeight {n : ℕ} (π : Equiv.Perm (Fin n))\n    (μ : ℕ) (ω : ℂ) : ℂ :=\n  ∏ r ∈ Finset.range μ, ω ^ ((wirdaneInversionPairs π).filter\n    fun ij => wirdaneInversionResidue π μ ij = r).card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The diagonal sums over all of $S_n(312)$ and sets each residue variable to $\\omega$. Its value is\n\n$$\nC^{(\\mu)}_{n,n}=\\sum_{\\pi\\in S_n(312)}\\prod_{r=1}^{\\mu}\\omega^{\\operatorname{inv}_r(\\pi)}.\n$$",
+      "id": "diag",
+      "lean_fragment": "noncomputable def wirdaneCyclotomicDiagonal (n μ : ℕ) (ω : ℂ) : ℂ :=\n  ∑ π ∈ Finset.univ.filter (wirdaneAvoids312 (n := n)), wirdaneSpecializedWeight π μ ω",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Fix $\\omega=\\exp(2\\pi i/\\mu)$.",
+      "id": "root",
+      "lean_fragment": "noncomputable def wirdaneCyclotomicRoot (μ : ℕ) : ℂ :=\n  Complex.exp (2 * (Real.pi : ℂ) * Complex.I / (μ : ℂ))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Does the identity\n\n$$\nC^{(\\mu)}_{n,n}=\\frac{1}{\\mu}\\binom{n+1}{(n+1)/\\mu}\n$$\n\nhold for every nonnegative integer $n$ and positive integer $\\mu$ such that $\\mu\\mid(n+1)$?",
+      "id": "claim",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ n μ : ℕ, μ ∣ n + 1 →\n    wirdaneCyclotomicDiagonal n μ (wirdaneCyclotomicRoot μ) =\n      (μ : ℂ)⁻¹ * ((n + 1).choose ((n + 1) / μ) : ℂ)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-6ee1f39b001031ec077c5e25b0717666b666a251",
+  "reading": {
+    "en": {
+      "contribution": "The Lean4Human import formalizes the paper’s diagonal claim and connects that target to the existing Trureturing refutation.",
+      "credit": "Wirdane Youssouf posed the conjecture. Trureturing formalized a counterexample using permutations of size two at a primitive cube root of unity.",
+      "motivation": "Determine whether evaluating the inversion-weighted diagonal of Wirdane’s q-Catalan triangle at the specified root of unity gives the conjectured binomial expression.",
+      "statement": "Does the identity\n\n$$\nC^{(\\mu)}_{n,n}=\\frac{1}{\\mu}\\binom{n+1}{(n+1)/\\mu}\n$$\n\nhold for every nonnegative integer $n$ and positive integer $\\mu$ such that $\\mu\\mid(n+1)$?",
+      "title": "Wirdane’s cyclotomic Catalan conjecture"
+    },
+    "zh": {
+      "contribution": "此次 Lean4Human 导入将论文中的对角项猜想形式化，并把该目标与 Trureturing 已有的反证衔接起来。",
+      "credit": "Wirdane Youssouf 提出猜想。Trureturing 用长度为二的排列和一个三次本原单位根给出了形式化反例。",
+      "motivation": "考察 Wirdane 的 q-Catalan 三角形中按逆序数加权的对角项，判断它在指定单位根处的取值是否等于猜想中的二项式表达式。",
+      "statement": "对每个非负整数 $n$ 和满足 $\\mu\\mid(n+1)$ 的正整数 $\\mu$，下列恒等式是否成立？\n\n$$\nC^{(\\mu)}_{n,n}=\\frac{1}{\\mu}\\binom{n+1}{(n+1)/\\mu}\n$$",
+      "title": "Wirdane 的分圆 Catalan 猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261217-191607-4531-WirdaneCyclotomicCatalanConjecture",
+  "review_scope": {
+    "boundary_cases": "At n = 0, μ = 1 is the only admissible modulus and the unique empty permutation gives both sides value 1. The modulus μ = 1 is included for every n and uses the single residue-zero factor and root 1.",
+    "correspondence": {
+      "conclusion": "The closed target asserts the universal diagonal equality with (1/μ) times the binomial coefficient with top n + 1 and bottom (n + 1)/μ.",
+      "correspondence": "The frozen English manuscript and both problem-service locales agree. Fin n uses zero-based positions and values, the residue uses the one-based larger value, and multiplication by the inverse of the complex cast of μ expresses the scalar factor.",
+      "definitions": "Definition 3.1 gives the cumulative permutation family. Definitions 6.1 and 6.2 give the residue inversion counts and weighted sum. The specialization after Corollary 6.5 sets every variable to exp(2πi/μ).",
+      "hypotheses": "The size n is a nonnegative integer, μ is a positive integer, and μ divides n + 1. The specified complex root is fixed by μ.",
+      "reviewer": "site-review-rYnCPwixOdAnRlMp_dU46e-RGl2F1T9vLKwMn8JXtRE",
+      "scope": "Conjecture 6.6 concerns the diagonal k = n. Section 9 lists the bivariate and bijective questions separately and describes a broader direction for explicit formulas.",
+      "source_statement": "Wirdane Youssouf, arXiv 2605.14682v1, §6, Conjecture 6.6, p. 8. The question is whether the proposed binomial identity for the cyclotomic diagonal holds for every admissible pair."
+    },
+    "dependencies": "The target uses Mathlib for finite permutations, finite sums and products, and complex roots. The prior-solution reference and the submission select Trureturing commit f756fd7a6fd9869b09ad875b9114a42b6a8d663d. The submission reuses WirdaneCyclotomic.result via definitional equality.",
+    "domains": "Natural sizes and moduli, finite permutations, and complex values. Since n + 1 is positive, the divisibility hypothesis excludes μ = 0 and ensures exact natural division in the binomial index.",
+    "nonvacuity": "The identity permutation belongs to every avoiding family. The admissible pair n = 2, μ = 3 is a counterexample, since 12 and 21 contribute 1 and ω and the right side is 1.",
+    "preparer": "site-publication-6ee1f39b001031ec077c5e25b0717666b666a251",
+    "reviewer": "site-review-rYnCPwixOdAnRlMp_dU46e-RGl2F1T9vLKwMn8JXtRE",
+    "source_sha256": "f11292f10cf79fe4a5e3209e76b2f47e4640a491336ae65456ad5309a14cc38a",
+    "target_digest": "d5bfb3e30e52ad082815c045234636493393a29668ce09b66cb2c5afff78aa79"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Wirdane Youssouf"
+    ],
+    "locator": "Section 6, Conjecture 6.6 (Cyclotomic Catalan), page 8.",
+    "path": "README.md",
+    "prior_credit": "Wirdane Youssouf posed the conjecture. The pinned Trureturing development proves its negation using the diagonal at size two and order three.",
+    "revision": "6ee1f39b001031ec077c5e25b0717666b666a251",
+    "sha256": "f11292f10cf79fe4a5e3209e76b2f47e4640a491336ae65456ad5309a14cc38a"
+  },
+  "source_digest": "f11292f10cf79fe4a5e3209e76b2f47e4640a491336ae65456ad5309a14cc38a",
+  "sources": {
+    "README.md": {
+      "sha256": "f11292f10cf79fe4a5e3209e76b2f47e4640a491336ae65456ad5309a14cc38a"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Data.Fintype.Perm\nimport Mathlib.RingTheory.RootsOfUnity.Complex\nimport Mathlib.Tactic.NormNum\n\nopen scoped BigOperators\n\n/-- A 312 occurrence has an increasing pair of values after its largest value. -/\ndef wirdaneAvoids312 {n : ℕ} (π : Equiv.Perm (Fin n)) : Prop :=\n  ∀ i j k : Fin n, i < j → j < k → ¬ (π j < π k ∧ π k < π i)\n\ninstance {n : ℕ} (π : Equiv.Perm (Fin n)) : Decidable (wirdaneAvoids312 π) := by\n  unfold wirdaneAvoids312\n  infer_instance\n\nprivate def wirdaneInversionPairs {n : ℕ} (π : Equiv.Perm (Fin n)) : Finset (Fin n × Fin n) :=\n  Finset.univ.filter fun ij => ij.1 < ij.2 ∧ π ij.2 < π ij.1\n\n/-- The larger value is given its one-based label. Residue zero represents index μ. -/\nprivate def wirdaneInversionResidue {n : ℕ} (π : Equiv.Perm (Fin n)) (μ : ℕ)\n    (ij : Fin n × Fin n) : ℕ :=\n  ((π ij.1).val + 1) % μ\n\nprivate noncomputable def wirdaneSpecializedWeight {n : ℕ} (π : Equiv.Perm (Fin n))\n    (μ : ℕ) (ω : ℂ) : ℂ :=\n  ∏ r ∈ Finset.range μ, ω ^ ((wirdaneInversionPairs π).filter\n    fun ij => wirdaneInversionResidue π μ ij = r).card\n\n/-- In the diagonal, Definition 3.1 includes all 312-avoiding permutations. -/\nnoncomputable def wirdaneCyclotomicDiagonal (n μ : ℕ) (ω : ℂ) : ℂ :=\n  ∑ π ∈ Finset.univ.filter (wirdaneAvoids312 (n := n)), wirdaneSpecializedWeight π μ ω\n\nnoncomputable def wirdaneCyclotomicRoot (μ : ℕ) : ℂ :=\n  Complex.exp (2 * (Real.pi : ℂ) * Complex.I / (μ : ℂ))\n\n/-- Conjecture 6.6 of arXiv:2605.14682v1. -/\ndef wishpool_target_prop : Prop :=\n  ∀ n μ : ℕ, μ ∣ n + 1 →\n    wirdaneCyclotomicDiagonal n μ (wirdaneCyclotomicRoot μ) =\n      (μ : ℂ)⁻¹ * ((n + 1).choose ((n + 1) / μ) : ℂ)\n\n",
+    "state": "preparing",
+    "target_digest": "d5bfb3e30e52ad082815c045234636493393a29668ce09b66cb2c5afff78aa79"
+  },
+  "target_id": "proposition"
+}

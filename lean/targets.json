@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "d5bfb3e30e52ad082815c045234636493393a29668ce09b66cb2c5afff78aa79",
-      "source": {
-        "revision": "6ee1f39b001031ec077c5e25b0717666b666a251",
-        "path": "README.md",
-        "sha256": "f11292f10cf79fe4a5e3209e76b2f47e4640a491336ae65456ad5309a14cc38a",
-        "authors": [
-          "Wirdane Youssouf"
-        ],
-        "locator": "Section 6, Conjecture 6.6 (Cyclotomic Catalan), page 8.",
-        "prior_credit": "Wirdane Youssouf posed the conjecture. The pinned Trureturing development proves its negation using the diagonal at size two and order three."
-      },
       "reading": {
         "en": {
           "statement": "Does the identity\n\n$$\nC^{(\\mu)}_{n,n}=\\frac{1}{\\mu}\\binom{n+1}{(n+1)/\\mu}\n$$\n\nhold for every nonnegative integer $n$ and positive integer $\\mu$ such that $\\mu\\mid(n+1)$?",
@@ -35,7 +23,43 @@
           "title": "Wirdane 的分圆 Catalan 猜想",
           "value": "在保留各剩余类的逆序权重和整除条件的前提下，将有限排列和在指定复指数值处的求值问题形式化。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "At n = 0, μ = 1 is the only admissible modulus and the unique empty permutation gives both sides value 1. The modulus μ = 1 is included for every n and uses the single residue-zero factor and root 1.",
+        "correspondence": {
+          "conclusion": "The closed target asserts the universal diagonal equality with (1/μ) times the binomial coefficient with top n + 1 and bottom (n + 1)/μ.",
+          "correspondence": "The frozen English manuscript and both problem-service locales agree. Fin n uses zero-based positions and values, the residue uses the one-based larger value, and multiplication by the inverse of the complex cast of μ expresses the scalar factor.",
+          "definitions": "Definition 3.1 gives the cumulative permutation family. Definitions 6.1 and 6.2 give the residue inversion counts and weighted sum. The specialization after Corollary 6.5 sets every variable to exp(2πi/μ).",
+          "hypotheses": "The size n is a nonnegative integer, μ is a positive integer, and μ divides n + 1. The specified complex root is fixed by μ.",
+          "reviewer": "site-review-rYnCPwixOdAnRlMp_dU46e-RGl2F1T9vLKwMn8JXtRE",
+          "scope": "Conjecture 6.6 concerns the diagonal k = n. Section 9 lists the bivariate and bijective questions separately and describes a broader direction for explicit formulas.",
+          "source_statement": "Wirdane Youssouf, arXiv 2605.14682v1, §6, Conjecture 6.6, p. 8. The question is whether the proposed binomial identity for the cyclotomic diagonal holds for every admissible pair."
+        },
+        "dependencies": "The target uses Mathlib for finite permutations, finite sums and products, and complex roots. The prior-solution reference and the submission select Trureturing commit f756fd7a6fd9869b09ad875b9114a42b6a8d663d. The submission reuses WirdaneCyclotomic.result via definitional equality.",
+        "domains": "Natural sizes and moduli, finite permutations, and complex values. Since n + 1 is positive, the divisibility hypothesis excludes μ = 0 and ensures exact natural division in the binomial index.",
+        "evidence": {
+          "audit_sha256": "1fcbf351e93006c40bd0279c39c752494437f80199e2ec703483869793997a83",
+          "owner_pull_request": 1,
+          "proposal_sha256": "0180a6c607544b9633c078b4fba66c69ecef912c50be7e930dacd50c1d189606"
+        },
+        "nonvacuity": "The identity permutation belongs to every avoiding family. The admissible pair n = 2, μ = 3 is a counterexample, since 12 and 21 contribute 1 and ω and the right side is 1.",
+        "preparer": "site-publication-6ee1f39b001031ec077c5e25b0717666b666a251",
+        "reviewer": "site-review-rYnCPwixOdAnRlMp_dU46e-RGl2F1T9vLKwMn8JXtRE",
+        "source_sha256": "f11292f10cf79fe4a5e3209e76b2f47e4640a491336ae65456ad5309a14cc38a",
+        "target_digest": "d5bfb3e30e52ad082815c045234636493393a29668ce09b66cb2c5afff78aa79"
+      },
+      "source": {
+        "authors": [
+          "Wirdane Youssouf"
+        ],
+        "locator": "Section 6, Conjecture 6.6 (Cyclotomic Catalan), page 8.",
+        "path": "README.md",
+        "prior_credit": "Wirdane Youssouf posed the conjecture. The pinned Trureturing development proves its negation using the diagonal at size two and order three.",
+        "revision": "6ee1f39b001031ec077c5e25b0717666b666a251",
+        "sha256": "f11292f10cf79fe4a5e3209e76b2f47e4640a491336ae65456ad5309a14cc38a"
+      },
+      "state": "ready",
+      "target_digest": "d5bfb3e30e52ad082815c045234636493393a29668ce09b66cb2c5afff78aa79"
     }
   }
 }

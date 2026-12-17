@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "For n < 3 there are no increasing triples, and Fin 0 has exactly one permutation.",
+      "clause": "perm",
+      "conclusion": "The finite filter enumerates the 312-avoiding permutations used in the sum.",
+      "definitions": "The excluded inequalities π j < π k < π i encode exactly the relative value order 312. Both website locales give those inequalities.",
+      "dependencies": "Mathlib supplies finite permutations and decidability. The pinned development uses the same predicate and decidable instance.",
+      "hypotheses": "The map is a permutation of Fin n, which is order-isomorphic under addition of 1 to the one-based labels in the source.",
+      "nonvacuity": "The identity permutation avoids 312 for every n. Both permutations of size two therefore enter the refuting computation.",
+      "quantifiers": "For every permutation, all triples i < j < k in Fin n are checked.",
+      "scope_and_credit": "The permutation family comes from Wirdane Youssouf’s §3. The pinned Trureturing proof enumerates the size-two avoiding family.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Range μ includes residue zero, corresponding to the paper’s label μ. At μ = 1 there is a single class. Empty inversion fibers contribute 1.",
+      "clause": "residue",
+      "conclusion": "The product is the specialization of Definitions 6.1 and 6.2 at equal variables. Its exponent sum is the total number of inversions.",
+      "definitions": "The filter checks i < j and π j < π i. The residue is (π i + 1) mod μ using the underlying Fin value. The cardinality of each fiber is its exponent.",
+      "dependencies": "Mathlib supplies finite filters, cardinalities and products. Trureturing’s specializedWeight_eq_pow proves the finite fiber partition identity.",
+      "hypotheses": "Positivity of the modulus follows from μ ∣ n + 1. The same complex value ω is used for every factor in both locales.",
+      "nonvacuity": "Every inversion pair has exactly one residue for positive μ. For 21 at μ = 3 the sole pair has one-based larger value 2 and contributes ω.",
+      "quantifiers": "Each ordered pair of positions is tested for inversion, and every residue class modulo a positive μ gets one factor.",
+      "scope_and_credit": "Definitions 6.1 and 6.2 supply the weights. The pinned prior solution proves their equal-variable specialization as used in the counterexample.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The n = 0 sum includes the one empty permutation of weight 1. Definition 3.1 has no maximum position at n = 0, and the result agrees with the stated q-Catalan base case under equal-variable specialization.",
+      "clause": "diag",
+      "conclusion": "The finite Lean sum is the diagonal defined in the manuscript and both problem-service locales.",
+      "definitions": "For n > 0 the cumulative union in Definition 3.1 contains every possible position of the maximum at k = n. Both locales explicitly sum over the resulting whole avoiding family.",
+      "dependencies": "The sum uses the finite permutation enumeration and residue product. The pinned diagonalTwo theorem proves its size-two value.",
+      "hypotheses": "Use the specialized weight at the common ω and the diagonal k = n.",
+      "nonvacuity": "The sum always includes the identity. At n = 2 both 12 and 21 appear with weights 1 and ω.",
+      "quantifiers": "The sum is over every 312-avoiding permutation of the specified size, once per permutation.",
+      "scope_and_credit": "Wirdane Youssouf defines the family and cyclotomic specialization. The pinned prior solution computes the diagonal for the counterexample.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For μ = 1 the root is 1. The proposition has no admissible instance at μ = 0.",
+      "clause": "root",
+      "conclusion": "The exponential is the root ω used in §6 and the posted diagonal.",
+      "definitions": "Complex.exp receives 2 times π times I divided by the complex cast of μ, as in the English and Chinese assumptions.",
+      "dependencies": "Mathlib supplies the complex exponential and Complex.isPrimitiveRoot_exp. The latter provides the nonzero root in the pinned proof.",
+      "hypotheses": "The divisor condition ensures μ is positive.",
+      "nonvacuity": "The modulus 3 at n = 2 is admissible and yields the nonzero primitive cube root used by the disproof.",
+      "quantifiers": "For each admissible μ the diagonal is evaluated at the specified complex root.",
+      "scope_and_credit": "The particular choice of root comes from §6 after Corollary 6.5. Trureturing applies it at μ = 3.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The target includes n = 0 with μ = 1 and every admissible μ = 1 case. μ = 0 cannot divide n + 1 in the naturals.",
+      "clause": "claim",
+      "conclusion": "The frozen proposition is the original universal equality. The pinned result proves its negation at n = 2, μ = 3, where the left side is 1 + ω and the right side is 1.",
+      "definitions": "Nat.choose uses top n + 1 and bottom (n + 1) / μ. The result is cast to ℂ and multiplied by the complex inverse of μ.",
+      "dependencies": "Submission.lean uses definitional equality to apply WirdaneCyclotomic.result from the pinned prior-solution module to the negation of the frozen target. Host CI is the proof-execution entry point.",
+      "hypotheses": "Divisibility by μ of the positive integer n + 1 gives positivity of μ and an exact natural quotient. The root and diagonal match the posted assumptions.",
+      "nonvacuity": "The admissible pair (0, 1) satisfies the equality. The admissible pair (2, 3) falsifies it.",
+      "quantifiers": "The website asks whether the equality holds for every n ≥ 0 and μ > 0 with μ ∣ n + 1. Lean quantifies over naturals and imposes the same admissibility by implication.",
+      "scope_and_credit": "Conjecture 6.6 belongs to Wirdane Youssouf. Trureturing supplies the full Lean refutation. The import supplies the source correspondence and the submission wrapper. The paper’s separate bivariate and bijective questions retain their own scope.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "0180a6c607544b9633c078b4fba66c69ecef912c50be7e930dacd50c1d189606",
+  "repository": "lean4human/L4H-20261217-191607-4531-WirdaneCyclotomicCatalanConjecture",
+  "reviewer_operation": "site-review-rYnCPwixOdAnRlMp_dU46e-RGl2F1T9vLKwMn8JXtRE",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The supplied extraction of arXiv 2605.14682v1 contains the exact formula at Conjecture 6.6 and the definitions needed to interpret it in §3 and §6. For n > 0, the maximum has a position between 1 and n, so the cumulative diagonal exhausts S_n(312). At n = 0 the maximum-position table supplies no explicit case. The posted definition includes the unique empty permutation, which agrees with the q-Catalan base value C₀,₀(q) = 1 and the equal-variable specialization in Corollary 6.5.\n\nBilingualAdmin.json identifies L4H-20261217-191607-4531-WirdaneCyclotomicCatalanConjecture with revision and publishedRevision both 1. The review used the problem-service snapshot and its supplied authenticated-submission provenance, which records subject-list normalization. The website title, statement, assumptions and source in English are byte-exact in FrozenREADME.md. The Chinese statement and assumptions independently give the same domains, divisibility, 312 condition, larger-value residue, representative for zero, root and diagonal formula. Their displayed formulas also agree verbatim with the English fields. The problem ID and revision agree with the stored references and with the source-review coordinate. The SHA-256 of FrozenTarget.lean equals the recorded target digest.\n\nThe prior-solution reference and Submission.lean agree on commit f756fd7a6fd9869b09ad875b9114a42b6a8d663d. The pinned Lean development proves the full negation as WirdaneCyclotomic.result. Its residue fibers partition the inversion pairs, the only size-two permutations have inversion counts zero and one, and evaluation at the specified primitive cube root gives 1 + ω ≠ 1. I checked the enumeration and binomial value independently. The source bodies for the frozen target and upstream claim agree under renaming, including the avoidance instance. Submission.lean states the negation of the frozen proposition and delegates the proof to that upstream theorem. This was a source and provenance review. Lean execution, merging and acceptance use the existing host workflows.",
+  "source_digest": "f11292f10cf79fe4a5e3209e76b2f47e4640a491336ae65456ad5309a14cc38a",
+  "target_id": "proposition"
+}
